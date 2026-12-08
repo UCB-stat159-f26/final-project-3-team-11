@@ -117,3 +117,46 @@ def test_add_time_features():
     ]
 
     assert df.columns.tolist() == ["timestamp"]
+
+
+def test_filter_date_range():
+    df = pd.DataFrame({
+        "timestamp": pd.to_datetime([
+            "2023-12-31 23:59",
+            "2024-01-01 00:00",
+            "2024-01-15 12:00",
+            "2024-01-31 23:59",
+            "2024-02-01 00:00"
+        ])
+    })
+
+    result = filter_date_range(
+        df,
+        "timestamp",
+        "2024-01-01",
+        "2024-01-31"
+    )
+
+    assert len(result) == 3
+
+    assert result["timestamp"].tolist() == [
+        pd.Timestamp("2024-01-01 00:00"),
+        pd.Timestamp("2024-01-15 12:00"),
+        pd.Timestamp("2024-01-31 23:59")
+    ]
+
+    assert len(df) == 5
+
+
+def test_filter_date_range_invalid():
+    df = pd.DataFrame({
+        "timestamp": pd.to_datetime(["2024-01-01"])
+    })
+
+    with pytest.raises(ValueError):
+        filter_date_range(
+            df,
+            "timestamp",
+            "2024-02-01",
+            "2024-01-01"
+        )
