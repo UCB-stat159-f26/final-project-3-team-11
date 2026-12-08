@@ -101,7 +101,7 @@ def add_time_features(df, timestamp_col):
     result["month"] = result[timestamp_col].dt.month
     result["year"] = result[timestamp_col].dt.year
     result["is_weekend"] = (
-        result[timestamp_col].dt.dayofweek.astype("Int64") >= 5
+        result[timestamp_col].dt.day_of_week.astype("Int64") >= 5
     )
 
     return result
