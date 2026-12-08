@@ -160,3 +160,44 @@ def test_filter_date_range_invalid():
             "2024-02-01",
             "2024-01-01"
         )
+
+
+def test_aggregate_counts_single_column():
+    df = pd.DataFrame({
+        "hour": [8, 8, 9, 9, 9]
+    })
+
+    result = aggregate_counts(df, "hour")
+
+    expected = pd.DataFrame({
+        "hour": [8, 9],
+        "count": [2, 3]
+    })
+
+    pd.testing.assert_frame_equal(result, expected)
+
+
+def test_aggregate_counts_multiple_columns():
+    df = pd.DataFrame({
+        "weekday": [
+            "Monday", "Monday", "Monday",
+            "Tuesday", "Tuesday"
+        ],
+        "hour": [8, 8, 9, 8, 9]
+    })
+
+    result = aggregate_counts(
+        df,
+        ["weekday", "hour"]
+    )
+
+    expected = pd.DataFrame({
+        "weekday": [
+            "Monday", "Monday",
+            "Tuesday", "Tuesday"
+        ],
+        "hour": [8, 9, 8, 9],
+        "count": [2, 1, 1, 1]
+    })
+
+    pd.testing.assert_frame_equal(result, expected)
