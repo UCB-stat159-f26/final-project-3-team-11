@@ -84,3 +84,36 @@ def test_unique_events_missing_id():
 
     with pytest.raises(ValueError):
         unique_events(df, "event_id")
+
+
+def test_add_time_features():
+    df = pd.DataFrame({
+        "timestamp": pd.to_datetime([
+            "2024-01-01 08:30",
+            "2024-01-06 14:45",
+            "2024-01-07 20:15"
+        ])
+    })
+
+    result = add_time_features(df, "timestamp")
+
+    assert result["hour"].tolist() == [8, 14, 20]
+
+    assert result["weekday"].tolist() == [
+        "Monday", "Saturday", "Sunday"
+    ]
+
+    assert result["month"].tolist() == [1, 1, 1]
+    assert result["year"].tolist() == [2024, 2024, 2024]
+
+    assert result["is_weekend"].tolist() == [
+        False, True, True
+    ]
+
+    assert result["date"].tolist() == [
+        pd.Timestamp("2024-01-01"),
+        pd.Timestamp("2024-01-06"),
+        pd.Timestamp("2024-01-07")
+    ]
+
+    assert df.columns.tolist() == ["timestamp"]
