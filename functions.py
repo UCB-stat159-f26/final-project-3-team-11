@@ -42,3 +42,34 @@ def parse_timestamp(values, date_format, utc=False):
         )
 
     return timestamps
+
+
+def unique_events(df, id_col):
+    """
+    Retain one record for each unique event identifier.
+
+    This function assumes that repeated identifiers have
+    already been checked for consistency in relevant
+    event-level variables.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Dataset containing event records.
+    id_col : str
+        Name of the column containing event identifiers.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Copy of the dataset containing the first record
+        for each unique event identifier.
+    """
+
+    if df[id_col].isna().any():
+        raise ValueError("Event identifiers contain missing values.")
+
+    return df.drop_duplicates(
+        subset=id_col,
+        keep="first"
+    ).copy()
