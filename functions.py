@@ -175,3 +175,32 @@ def filter_date_range(df, timestamp_col, start_date, end_date):
     )
 
     return df.loc[mask].copy()
+
+
+def aggregate_counts(df, group_cols):
+    """
+    Calculate event frequencies by specified grouping
+    variables.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Dataset containing individual event records.
+    group_cols : str or list of str
+        Column name or list of column names used
+        to group the records.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Summary table containing grouping variables
+        and the number of events in each observed group.
+    """
+
+    counts = (
+        df.groupby(group_cols)
+        .size()
+        .reset_index(name="count")
+    )
+
+    return counts
