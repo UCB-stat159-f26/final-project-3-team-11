@@ -13,3 +13,74 @@ from functions import (
     filter_date_range,
     aggregate_counts
 )
+
+
+def test_parse_timestamp_local():
+    values = pd.Series([
+        "01/01/2024 08:30",
+        "01/02/2024 14:45"
+    ])
+
+    result = parse_timestamp(
+        values,
+        "%m/%d/%Y %H:%M"
+    )
+
+    assert result.iloc[0] == pd.Timestamp("2024-01-01 08:30")
+    assert result.iloc[1] == pd.Timestamp("2024-01-02 14:45")
+
+
+def test_parse_timestamp_utc():
+    values = pd.Series([
+        "2026/12/05 13:31:03+00",
+        "2025/07/01 12:00:00+00"
+    ])
+
+    result = parse_timestamp(
+        values,
+        "%Y/%m/%d %H:%M:%S%z",
+        utc=True
+    )
+
+    assert result.iloc[0] == pd.Timestamp("2026-12-05 05:31:03")
+    assert result.iloc[1] == pd.Timestamp("2025-07-01 05:00:00")
+
+
+def test_parse_timestamp_invalid():
+    values = pd.Series([
+        "01/01/2024 08:30",
+        "invalid",
+        None
+    ])
+
+    result = parse_timestamp(
+        values,
+        "%m/%d/%Y %H:%M"
+    )
+
+    assert pd.notna(result.iloc[0])
+    assert pd.isna(result.iloc[1])
+    assert pd.isna(result.iloc[2])
+
+
+def test_unique_events():
+    df = pd.DataFrame({
+        "event_id": [1, 1, 2, 3, 3],
+        "person": [1, 2, 1, 1, 2]
+    })
+
+    result = unique_events(df, "event_id")
+
+    assert len(result) == 3
+    assert result["event_id"].tolist() == [1, 2, 3]
+    assert result["person"].tolist() == [1, 1, 1]
+    assert len(df) == 5
+
+
+def test_unique_events_missing_id():
+    df = pd.DataFrame({
+        "event_id": [1, None, 3]
+    })
+
+    with pytest.raises(ValueError):
+        unique_events(df, "event_id")
