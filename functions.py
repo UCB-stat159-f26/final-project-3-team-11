@@ -107,38 +107,6 @@ def add_time_features(df, timestamp_col):
     return result
 
 
-def add_time_features(df, timestamp_col):
-    """
-    Extract temporal features from a datetime column.
-
-    Parameters
-    ----------
-    df : pandas.DataFrame
-        Dataset containing standardized timestamps.
-    timestamp_col : str
-        Name of the datetime column.
-
-    Returns
-    -------
-    pandas.DataFrame
-        Copy of the dataset with additional date, hour,
-        weekday, month, year, and weekend columns.
-    """
-
-    result = df.copy()
-
-    result["date"] = result[timestamp_col].dt.normalize()
-    result["hour"] = result[timestamp_col].dt.hour
-    result["weekday"] = result[timestamp_col].dt.day_name()
-    result["month"] = result[timestamp_col].dt.month
-    result["year"] = result[timestamp_col].dt.year
-    result["is_weekend"] = (
-        result[timestamp_col].dt.dayofweek.astype("Int64") >= 5
-    )
-
-    return result
-
-
 def filter_date_range(df, timestamp_col, start_date, end_date):
     """
     Filter a dataset to a specified inclusive date range.
