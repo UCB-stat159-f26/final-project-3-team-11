@@ -137,3 +137,41 @@ def add_time_features(df, timestamp_col):
     )
 
     return result
+
+
+def filter_date_range(df, timestamp_col, start_date, end_date):
+    """
+    Filter a dataset to a specified inclusive date range.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Dataset containing standardized timestamps.
+    timestamp_col : str
+        Name of the datetime column.
+    start_date : str
+        First date to include in YYYY-MM-DD format.
+    end_date : str
+        Last date to include in YYYY-MM-DD format.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Copy of records occurring within the specified
+        date range, including both boundary dates.
+    """
+
+    start = pd.Timestamp(start_date).normalize()
+    end = pd.Timestamp(end_date).normalize()
+
+    if start > end:
+        raise ValueError("Start date must precede or equal end date.")
+
+    end_exclusive = end + pd.Timedelta(days=1)
+
+    mask = (
+        (df[timestamp_col] >= start) &
+        (df[timestamp_col] < end_exclusive)
+    )
+
+    return df.loc[mask].copy()
