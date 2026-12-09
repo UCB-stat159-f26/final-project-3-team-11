@@ -1,0 +1,5 @@
+Dataset,Number of Events,First Recorded Date,Last Recorded Date,Days with Records,Days without Records
+Calls (2024-2025),121262,2024-01-01,2025-12-31,731,0
+Stops (2024-2025),8752,2024-01-01,2025-12-31,731,0
+Calls (November 2026),3776,2026-11-01,2026-11-24,24,0
+Arrests (November 2026),171,2026-11-01,2026-11-24,23,1
