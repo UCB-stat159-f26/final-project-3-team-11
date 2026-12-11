@@ -1,4 +1,5 @@
 # Temporal Patterns of Police Activity in Berkeley
+[![Open in Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-3-team-11/main)
 
 In this project, we investigated whether calls for service and recorded police activity in Berkeley followed similar patterns across hours of the day and days of the week. We compared Berkeley Police Department calls for service with police stops in 2024–2025 and with arrests from November 1–24, 2026. We used visualizations and comparisons of hourly distributions to see when each type of activity was most common, and we calculated correlations between daily counts to see whether activity levels tended to rise and fall together. The Arrests Log captures recorded arrests and therefore reflects only a subset of crime incidents.
 
