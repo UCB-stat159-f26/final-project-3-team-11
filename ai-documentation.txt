@@ -1,0 +1,5 @@
+AI assistance for the STAT 159 final project
+
+Tool: ChatGPT
+
+Our team used ChatGPT to brainstorm and refine the research question, explore possible analysis strategies, and get help writing and debugging code. We also used it to draft project documentation and troubleshoot the Binder setup so readers could run the analysis notebooks.
