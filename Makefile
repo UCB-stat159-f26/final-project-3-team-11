@@ -2,7 +2,8 @@ ENV_NAME = stat159-final-project
 
 ANALYSIS_NOTEBOOKS = 01_data_preparation.ipynb \
                     02_temporal_patterns.ipynb \
-                    03_statistical_analysis.ipynb
+                    03_statistical_analysis.ipynb \
+                    main.ipynb
 
 NOTEBOOKS = $(ANALYSIS_NOTEBOOKS) $(filter-out $(ANALYSIS_NOTEBOOKS),$(wildcard *.ipynb))
 
