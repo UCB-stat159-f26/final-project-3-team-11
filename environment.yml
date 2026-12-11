@@ -1,0 +1,17 @@
+name: stat159-final-project
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.14
+  - pandas
+  - numpy
+  - matplotlib
+  - scipy
+  - pytest
+  - jupyter
+  - ipykernel
+  - nbconvert
+  - jinja2
+  - tzdata
