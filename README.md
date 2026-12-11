@@ -58,3 +58,18 @@ make all
 The Makefile executes notebooks `01`, `02`, `03`, and `main.ipynb` in that
 order, then runs the remaining root-level notebooks. Execution updates the
 notebook files in place.
+
+## Licensing
+
+- **Code.** The team's original project code, including analysis scripts,
+  tests, and code cells in notebooks, is licensed under the
+  [MIT License](LICENSE).
+- **Report text and figures.** The team's original report text and figures
+  are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Please credit Jason Chang, Jeremy Cai, Rita Liao and link to this repository when reusing
+  these materials.
+- **Source data.** Calls for Service, Arrests Log, and Police Stop Data come
+  from the [City of Berkeley's police data page](https://berkeleyca.gov/safety-health/police/data-crime-calls-service-stops-and-use-force).
+  The City describes reuse and redistribution of portal data on its
+  [Open Data Portal page](https://berkeleyca.gov/your-government/public-records/open-data-portal).
+  The processed datasets contain records derived from these City sources.
