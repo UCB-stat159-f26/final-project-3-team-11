@@ -1,0 +1,80 @@
+
+---
+title: "Reproducibility"
+---
+
+## Overview
+
+This repository contains the computational notebooks,
+Python functions, tests, environment specification,
+processed datasets, and saved figures used in the project.
+
+## Computational Environment
+
+The required environment is defined in `environment.yml`.
+
+From the repository root, create or update it using:
+
+```bash
+make env
+```
+
+## Testing
+
+Run the existing unit tests:
+
+```bash
+conda run -n stat159-final-project python -m pytest tests/ -v
+```
+
+The repository includes reusable functions in `functions.py`
+and corresponding tests in `tests/`.
+
+## Reproducing the Analysis
+
+The repository contains processed snapshots in
+`data/processed/`.
+
+These snapshots support later analysis without
+repeating the complete data preparation procedure.
+
+To reproduce the full pipeline from original data,
+obtain the three raw datasets from the Berkeley Police Department 
+Transparency Hub and place them in `data/raw/` using the 
+filenames documented in the README.
+
+Then run:
+
+```bash
+make all
+```
+
+This executes the notebooks in the order defined by
+the Makefile and updates notebook outputs in place.
+
+## Rebuilding the Website
+
+Install Quarto, then run:
+
+```bash
+quarto render
+quarto preview
+```
+
+The rendered website is generated in `_site/`.
+
+## Binder
+
+[![Open in Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-3-team-11/main)
+
+Binder provides an environment for inspecting and
+executing the available computational notebooks.
+
+The original raw CSV exports are not committed to
+the repository, so the raw-data preparation step
+requires those inputs separately.
+
+## Additional Documentation
+
+See the repository README and `instructions.md` for
+more information about project setup and execution.
