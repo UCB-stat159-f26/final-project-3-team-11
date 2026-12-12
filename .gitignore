@@ -3,3 +3,8 @@ data/raw/*.csv
 __pycache__/
 .pytest_cache/
 
+/.quarto/
+**/*.quarto_ipynb
+
+# Quarto generated website
+/_site/

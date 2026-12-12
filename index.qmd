@@ -1,0 +1,157 @@
+
+---
+title: "Temporal Patterns of Police Activity in Berkeley"
+subtitle: "STAT 159 Final Project — Team 11"
+toc: true
+---
+
+## Project Overview
+
+This project investigates how the temporal patterns of
+calls for service compare with those of recorded police
+stops and arrests in Berkeley, California.
+
+Using three publicly available datasets from the Berkeley
+Police Department Transparency Hub, we examine how
+recorded police activity varies across hours of the day,
+days of the week, and months of the year.
+
+Our objective is to identify similarities and differences
+in these patterns while acknowledging the limitations
+of administrative police records.
+
+## Research Question
+
+**How do the temporal patterns of calls for service
+compare with those of recorded police stops and arrests
+in Berkeley?**
+
+We investigate:
+
+1. How recorded activity varies throughout the day and week.
+2. Whether calls, stops, and arrests exhibit similar
+   temporal distributions.
+3. Whether daily counts of calls for service are
+   associated with daily stop and arrest counts.
+4. How call-related and non-call-related stops differ.
+
+## Data Sources
+
+Our analysis uses three datasets from the
+Berkeley Police Department Transparency Hub:
+
+| Dataset | Description |
+|---|---|
+| Calls for Service | Recorded requests for police assistance |
+| Police Stop Data | Recorded police stops |
+| Arrests Log | Recorded arrest events |
+
+Because the datasets cover different observation periods,
+we use two matched comparisons.
+
+| Comparison | Observation period |
+|---|---|
+| Calls vs. Police Stops | January 2024–December 2025 |
+| Calls vs. Arrests | November 1–24, 2026 |
+
+November 14, 2026, is excluded from the primary
+calls-versus-arrests daily analysis because no arrest
+records were available for that date.
+
+The observations represent recorded administrative
+events, not a complete measure of crime in Berkeley.
+
+## Analysis Workflow
+
+The research is organized into three computational stages.
+
+### 1. Data Preparation
+
+We inspect data quality, standardize timestamps,
+remove invalid observations, and create processed
+datasets for later analysis.
+
+[View Data Preparation](01_data_preparation.ipynb)
+
+### 2. Temporal Pattern Analysis
+
+We compare hourly, weekly, and monthly patterns,
+using normalized distributions and activity indices
+to account for differences in event frequencies.
+
+[View Temporal Patterns](02_temporal_patterns.ipynb)
+
+### 3. Statistical Analysis
+
+We use Pearson and Spearman correlations, chi-square
+tests, Cramér's V, and sensitivity analysis to
+investigate the observed relationships.
+
+[View Statistical Analysis](03_statistical_analysis.ipynb)
+
+## Key Findings
+
+### Daily Activity Correlations
+
+Calls for service and police stops exhibit a
+moderate positive daily correlation during 2024–2025
+(Pearson r = 0.4429).
+
+The correlation between calls for service and arrests
+during November 2026 is weaker (Pearson r = 0.2207)
+and is not statistically significant at the nominal
+0.05 level.
+
+### Weekday and Weekend Differences
+
+All three recorded activity types exhibit lower
+average daily activity on weekends than weekdays.
+
+The relative weekend decrease is larger for police
+stops and arrests than for calls for service within
+their respective comparison periods.
+
+### Temporal Distribution Differences
+
+Calls for service and police stops show statistically
+detectable differences across four six-hour intervals,
+but the observed effect size is very small
+(Cramér's V = 0.0225).
+
+These results should be interpreted as exploratory
+associations rather than causal relationships.
+
+## Limitations
+
+The datasets have different observation periods,
+and the arrest dataset contains relatively few events.
+
+Timestamp conventions are not fully verified, which
+leaves uncertainty in hourly comparisons.
+
+Additionally, recorded police activity reflects
+reporting and enforcement practices rather than
+the complete occurrence of crime.
+
+[Read the Full Report](main.ipynb)
+
+## Reproducibility
+
+The project includes a Conda environment specification,
+a Makefile, reusable Python functions, unit tests,
+and saved processed datasets.
+
+The original raw CSV exports are not included in
+the repository. Complete reproduction of the data
+preparation step therefore requires obtaining them
+from the original sources.
+
+### Launch in Binder
+
+[![Open in Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-3-team-11/main)
+
+## Project Resources
+
+- [Full Research Report](main.ipynb)
+- [Author Contributions and Reflections](04_author_contributions_and_reflections.ipynb)
+- [Project Repository](https://github.com/UCB-stat159-f26/final-project-3-team-11)

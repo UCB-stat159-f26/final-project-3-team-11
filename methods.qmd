@@ -1,0 +1,85 @@
+
+---
+title: "Methods and Limitations"
+---
+
+## Analytical Approach
+
+We investigate temporal patterns in three types of
+recorded Berkeley police activity: calls for service,
+police stops, and arrests.
+
+The analysis separates data preparation, descriptive
+temporal comparisons, and statistical testing into
+independent computational notebooks.
+
+## Data Preparation
+
+We select variables relevant to event timing and
+classification, standardize timestamps, remove records
+with invalid timestamps, and consolidate repeated
+event identifiers.
+
+Calls for service and police stops are restricted to
+Berkeley. The arrest dataset lacks a city variable,
+so its geographic comparability cannot be fully verified.
+
+[Read the Data Preparation Notebook](01_data_preparation.ipynb)
+
+## Comparison Periods
+
+We compare calls for service with police stops between
+January 1, 2024, and December 31, 2025.
+
+We compare calls for service with arrests between
+November 1 and November 24, 2026.
+
+The primary daily arrest comparison excludes November 14,
+because the dataset has no recorded arrests on that date.
+A sensitivity analysis evaluates the alternative
+assumption of zero arrests.
+
+## Descriptive Analysis
+
+We investigate hourly, weekly, and monthly activity.
+
+To compare datasets with substantially different event
+counts, we use normalized hourly distributions and
+activity indices where appropriate.
+
+We also compare call-related and non-call-related stops.
+
+[Read the Temporal Analysis](02_temporal_patterns.ipynb)
+
+## Statistical Analysis
+
+We use Pearson and Spearman correlations to measure
+associations between daily event counts.
+
+Chi-square tests examine differences in the distribution
+of events across four six-hour intervals.
+
+We use Cramér's V to evaluate effect size and avoid
+interpreting statistical significance alone as evidence
+of a practically important difference.
+
+[Read the Statistical Analysis](03_statistical_analysis.ipynb)
+
+## Assumptions and Limitations
+
+Important limitations include:
+
+- Unequal observation periods across datasets.
+- Unverified timestamp conventions.
+- Limited arrest observations.
+- Uncertain geographic coverage of the arrest dataset.
+- Potential temporal dependence between observations.
+- Reporting and enforcement biases in administrative data.
+
+The analysis is observational and does not establish
+causal relationships or directly estimate crime rates.
+
+## Full Report
+
+Detailed results, assumptions, and interpretations are
+provided in the [Main Research Report](main.ipynb).
