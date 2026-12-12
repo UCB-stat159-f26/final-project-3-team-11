@@ -1,0 +1,42 @@
+
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - main.ipynb
+    - 01_data_preparation.ipynb
+    - 02_temporal_patterns.ipynb
+    - 03_statistical_analysis.ipynb
+    - 04_author_contributions_and_reflections.ipynb
+
+website:
+  title: "Temporal Patterns of Police Activity in Berkeley"
+  navbar:
+    left:
+      - text: "Overview"
+        href: index.qmd
+      - text: "Main Report"
+        href: main.ipynb
+      - text: "Analysis"
+        menu:
+          - text: "Data Preparation"
+            href: 01_data_preparation.ipynb
+          - text: "Temporal Patterns"
+            href: 02_temporal_patterns.ipynb
+          - text: "Statistical Analysis"
+            href: 03_statistical_analysis.ipynb
+      - text: "Contributions"
+        href: 04_author_contributions_and_reflections.ipynb
+
+execute:
+  echo: true
+  warning: false
+  freeze: auto
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    code-fold: true
