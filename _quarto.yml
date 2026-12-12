@@ -46,3 +46,4 @@ format:
     toc: true
     toc-depth: 3
     code-fold: true
+    css: styles.css
